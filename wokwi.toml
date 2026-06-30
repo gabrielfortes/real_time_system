@@ -1,4 +1,4 @@
 [wokwi]
 version = 1
-firmware = 'build\hello_world.bin'
-elf = 'build\hello_world.elf'
+firmware = 'real_time/.pio/build/esp32dev/firmware.bin'
+elf = 'real_time/.pio/build/esp32dev/firmware.elf'
