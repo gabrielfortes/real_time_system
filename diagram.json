@@ -1,7 +1,99 @@
 {
   "version": 1,
-  "author": "Anonymous maker",
+  "author": "Gabriel Fortes",
   "editor": "wokwi",
-  "parts": [ { "id": "esp", "type": "board-esp32-devkit-c-v4", "attrs": { "builder": "esp-idf" } } ],
-  "connections": [ [ "esp:TX", "$serialMonitor:RX", "" ], [ "esp:RX", "$serialMonitor:TX", "" ] ]
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 20,
+      "left": 20,
+      "attrs": { "builder": "esp-idf" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "throttle",
+      "top": -20.5,
+      "left": -374.6,
+      "attrs": { "value": "40" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "slope",
+      "top": -30.1,
+      "left": -259.4,
+      "attrs": { "value": "50" }
+    },
+    { "type": "wokwi-pushbutton", "id": "brake", "top": 207.8, "left": -163.2, "attrs": {} },
+    {
+      "type": "wokwi-servo",
+      "id": "frontMotor",
+      "top": 343.6,
+      "left": -278.4,
+      "rotate": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "rearMotor",
+      "top": 352.4,
+      "left": 79.6,
+      "rotate": 180,
+      "attrs": {}
+    },
+    { "type": "wokwi-lcd2004", "id": "lcd", "top": -210, "left": 300, "attrs": { "pins": "i2c" } },
+    { "type": "wokwi-led", "id": "regen", "top": 6, "left": 407, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "warning", "top": 6, "left": 320.6, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzz",
+      "top": 192,
+      "left": 249.6,
+      "rotate": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 90.35,
+      "left": 432,
+      "attrs": { "value": "320" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 80.75,
+      "left": 355.2,
+      "attrs": { "value": "320" }
+    }
+  ],
+  "connections": [
+    [ "frontMotor:GND", "esp:GND.1", "black", [ "h0" ] ],
+    [ "frontMotor:PWM", "esp:25", "green", [ "h0" ] ],
+    [ "frontMotor:V+", "esp:3V3", "green", [ "h0" ] ],
+    [ "rearMotor:GND", "esp:GND.3", "black", [ "h57.6", "v-296.8" ] ],
+    [ "rearMotor:V+", "esp:5", "green", [ "h144", "v-277.7" ] ],
+    [ "lcd:GND", "esp:GND.1", "black", [ "h-323.2", "v351.6" ] ],
+    [ "lcd:VCC", "esp:3V3", "red", [ "h0" ] ],
+    [ "slope:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "slope:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "slope:SIG", "esp:32", "green", [ "v0" ] ],
+    [ "throttle:GND", "esp:GND.1", "black", [ "v134.4", "h370.21" ] ],
+    [ "throttle:SIG", "esp:34", "green", [ "v0" ] ],
+    [ "throttle:VCC", "esp:3V3", "red", [ "v19.2", "h350.21" ] ],
+    [ "lcd:SCL", "esp:22", "green", [ "h-160", "v217.5" ] ],
+    [ "lcd:SDA", "esp:21", "green", [ "h-131.2", "v255.8" ] ],
+    [ "brake:2.r", "esp:GND.1", "green", [ "h0" ] ],
+    [ "r1:1", "regen:A", "green", [ "v0" ] ],
+    [ "regen:C", "esp:GND.3", "green", [ "v0" ] ],
+    [ "r1:2", "esp:17", "green", [ "v0" ] ],
+    [ "warning:C", "esp:GND.3", "green", [ "v0" ] ],
+    [ "warning:A", "r2:1", "green", [ "v48" ] ],
+    [ "r2:2", "esp:4", "green", [ "v0" ] ],
+    [ "buzz:1", "esp:GND.3", "green", [ "v0" ] ],
+    [ "buzz:2", "esp:23", "green", [ "v0" ] ],
+    [ "brake:1.r", "esp:14", "green", [ "v0" ] ],
+    [ "rearMotor:PWM", "esp:19", "green", [ "h19.2", "v-307" ] ]
+  ],
+  "dependencies": {}
 }

@@ -1,7 +1,7 @@
 {
     "version":            "1.2",
     "project_name":       "main",
-    "project_version":    "6a8fea0-dirty",
+    "project_version":    "ca5b080-dirty",
     "project_path":       "C:/Users/user/Documents/real_time_system/real_time",
     "idf_path":           "C:/Users/user/.platformio/packages/framework-espidf",
     "build_dir":          "C:/Users/user/Documents/real_time_system/real_time/.pio/build/esp32dev",
